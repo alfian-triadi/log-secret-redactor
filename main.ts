@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
-const i = process.env.MAKEFUN_INPUT_DIR || "/input";
-const o = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const e = process.env;
+const i = e.MAKEFUN_INPUT_DIR || "/input";
+const o = e.MAKEFUN_OUTPUT_DIR || "/output";
 const f = readdirSync(i)[0];
 const s = readFileSync(i + "/" + f, "latin1");
 writeFileSync(o + "/" + f.slice(0, -3) + ".out",
